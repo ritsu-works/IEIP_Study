@@ -1,6 +1,6 @@
 # 韓国の情報処理技師試験｜実技の復習ノート
 
-**日本語** · [한국어](README.ko.md) · [検証結果](https://github.com/ruumne/IEIP_Study/actions/workflows/check.yml)
+**日本語** · [한국어](README.ko.md) · [検証結果](https://github.com/ritsu-works/IEIP_Study/actions/workflows/check.yml)
 
 韓国の国家資格「情報処理技師（정보처리기사）」の実技試験に向けて、2026 年第 1 回で間違えた 6 問を振り返りました。**2026 年第 2 回の実技試験に合格しました。**
 

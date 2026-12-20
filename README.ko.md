@@ -1,6 +1,6 @@
 # 정보처리기사 실기 오답 노트
 
-[日本語](README.md) · **한국어** · [검증 결과](https://github.com/ruumne/IEIP_Study/actions/workflows/check.yml)
+[日本語](README.md) · **한국어** · [검증 결과](https://github.com/ritsu-works/IEIP_Study/actions/workflows/check.yml)
 
 2026년 제1회 정보처리기사 실기에서 틀린 여섯 문제를 복습했습니다. **2026년 제2회 실기에 합격했습니다.**
 
