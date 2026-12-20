@@ -1,52 +1,48 @@
-# 📝 2026年 第1回 情報処理技術者試験 実技 - 誤答ノート (Python 文字列処理)
+# 14　単語を反転してから文字を取り除く
 
-## 📌 問題のコード (14番)
+[一覧](../README.md) · [목록](../README.ko.md) · [Python](../examples/14_string_slicing.py) · [11 · スライス / 슬라이싱](2026-04-18_Python_List_Slicing.md)
+
+**入力** `HumanDev`　**当時の解答** `HveDamu`　**実行結果** `veDamuH`
+
 ```python
-s = input("入力:") # 入力: HumanDev
-
-x = []
-for i in s.split():
-    x.append(i[::-1])
-y = ' '.join(x)
-z = ''.join([c for c in y if c not in 'ong'])
-print(z)
+words = [word[::-1] for word in text.split()]
+joined = " ".join(words)
+result = "".join(char for char in joined if char not in "ong")
 ```
 
-## ❌ 私の解答 (My Answer)
-`HveDamu`
+| 操作 | 結果 |
+| --- | --- |
+| 空白で区切る | `["HumanDev"]` |
+| 単語ごとに反転して連結する | `veDnamuH` |
+| 小文字の `o`、`n`、`g` を除く | `veDamuH` |
 
-## ✅ 正解 (Correct Answer)
-`veDamuH`
+**先頭の H も反転の対象です。** `[::-1]` は末尾の `v` から先頭の `H` まで進みます。`"ong"` は文字ごとに照合するので、ここでは `n` だけが消えます。
 
----
+<details>
+<summary>確認問題　入力が Hello World のとき、先頭に来る文字は？</summary>
 
-## 🔍 なぜ間違えたのか？ (原因分析)
+`l` です。単語の順序を保ったまま `olleH dlroW` になり、小文字の `o` が 2 つとも消えて `lleH dlrW` が残ります。
 
-Python のスライシングにおける「開始インデックスの省略ルール」に対する誤解が最大の原因でした。
+</details>
 
-### 1. 文字列のスライシング `[::-1]` の罠
-- `[start:stop:step]` の構文で、`step` が `-1`（逆方向）に設定されています。
-- 🚫 **私の誤解:** 
-  > 「開始位置(`start`)が省略されているから、当然 `0番目` のインデックスから始まるはずだ」と論理的に推測してしまいました。
-- 💡 **Pythonの実際の挙動:** 
-  > `step` にマイナス（負の数）を指定すると、進行方向が逆になります。そのため、開始位置を省略した場合は、自動的に **「文字列の最後尾（-1番目）」** からスタートする仕様になっています。
-- したがって、`HumanDev` の一部だけが反転するのではなく、文字列全体が完全に鏡文字のように反転し、`veDnamuH` となります。
+## 한국어
 
-### 2. リスト内包表記によるフィルタリング (正常)
-- `[c for c in y if c not in 'ong']`
-- 反転した文字列 `veDnamuH` から、文字 `c` が `o`, `n`, `g` のいずれかでない場合のみ抽出します。
-- ここで `n` が除外されるというロジックは試験中に正確に把握できていました。
-- 抽出結果のリスト: `['v', 'e', 'D', 'a', 'm', 'u', 'H']`
+**입력** `HumanDev`　**당시 답** `HveDamu`　**실행 결과** `veDamuH`
 
-### 3. 文字列の結合 (`join`)
-- `z = ''.join(...)` で空白なしで結合され、最終出力は `veDamuH` となります。
+`split()`으로 단어를 나눈 뒤 각 단어에 `[::-1]`을 적용한다. `HumanDev`는 한 단어라서 맨 앞 `H`까지 뒤집혀 `veDnamuH`가 된다. `char not in "ong"`는 문자 하나씩 검사하므로 소문자 `n`만 빠진다.
 
----
+**먼저 단어의 경계를 표시한다.** 단어 순서는 그대로이고, 각 단어 안에서 문자 순서가 바뀐다.
 
-## 🎯 今後の対策 (Action Plan)
-1. **スライシングの「省略の原則」を上書きする**
-   - `step` がプラス（`1`など）なら、省略された開始位置は `0`（先頭）。
-   - `step` がマイナス（`-1`など）なら、省略された開始位置は **絶対の最後尾** になる！
-   - コード問題で `[::-1]` が出たら、「全体を完全にひっくり返す」コマンドだと直感的に判断する。
-2. **`split()` の挙動確認**
-   - 今回は入力が単一の単語（空白なし）だったため `split()` してもリストの要素は1つ `['HumanDev']` でした。もし入力に空白があれば単語ごとに反転することになるため、入力値の空白の有無も必ずチェックする。
+<details>
+<summary>확인 문제　입력이 Hello World일 때 가장 먼저 출력되는 글자는?</summary>
+
+소문자 `l`이다. `olleH dlroW`에서 소문자 `o` 두 개가 빠져 `lleH dlrW`가 된다.
+
+</details>
+
+```sh
+python3 study.py 14
+python3 examples/14_string_slicing.py "Hello World"
+```
+
+[参考・참고 · Python str.split](https://docs.python.org/3/library/stdtypes.html#str.split)

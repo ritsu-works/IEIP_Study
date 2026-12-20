@@ -1,0 +1,16 @@
+name: Check examples
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Reproduce six answers using C17, Python and SQLite
+        run: python3 study.py
+      - name: Check variations and review links
+        run: python3 -m unittest discover -s tests -v
